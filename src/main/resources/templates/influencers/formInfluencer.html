@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Influencer</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+    <h2>Nuevo influencer</h2>
+
+    <form th:action="@{/influencers/nuevo}" th:object="${influencer}" method="post">
+
+        <div class="form-group">
+            <label for="usernameInstagram">Usuario de Instagram</label>
+            <input id="usernameInstagram" type="text" th:field="*{usernameInstagram}" required>
+            <div class="error" th:if="${#fields.hasErrors('usernameInstagram')}" th:errors="*{usernameInstagram}"></div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Guardar</button>
+            <a class="btn btn--outline rojo" th:href="@{/influencers/listado}">↩️</a>
+        </div>
+
+    </form>
+</main>
+
+</body>
+</html>

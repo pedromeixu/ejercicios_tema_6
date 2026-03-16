@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nuevo vídeo</title>
+  </head>
+  <body>
+    <h2>Nuevo vídeo</h2>
+    <form th:action="@{/videos/nuevo}" th:object="${video}" method="post">
+      <input type="hidden" th:field="*{curso.id}" />
+      <div>
+        <label>Descripción</label>
+        <input type="text" th:field="*{descripcion}" />
+      </div>
+      <div>
+        <label>Duración (segundos)</label>
+        <input type="number" th:field="*{duracionSegundos}" />
+      </div>
+      <div>
+        <label>ID de YouTube</label>
+        <input type="text" th:field="*{idYoutube}" />
+      </div>
+      <button type="submit">Guardar</button>
+    </form>
+    <a th:href="@{'/videos/curso/' + ${video.curso.id}}">↩️ Volver</a>
+  </body>
+</html>

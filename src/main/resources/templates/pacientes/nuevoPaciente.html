@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nuevo Paciente</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <script>
+    function mostrarCamposSegunTipo() {
+      const tipo = document.querySelector('input[name="motivoVisita"]:checked')?.value;
+      
+      document.getElementById('camposConsulta').style.display = tipo === 'consulta' ? 'block' : 'none';
+      document.getElementById('camposRecetas').style.display = tipo === 'recetas' ? 'block' : 'none';
+      document.getElementById('camposRevision').style.display = tipo === 'revision' ? 'block' : 'none';
+      
+      // Actualizar required según el tipo
+      document.getElementById('motivoConsulta').required = tipo === 'consulta';
+      document.getElementById('medicamentos').required = tipo === 'recetas';
+    }
+    
+    window.onload = function() {
+      const radios = document.querySelectorAll('input[name="motivoVisita"]');
+      radios.forEach(radio => {
+        radio.addEventListener('change', mostrarCamposSegunTipo);
+      });
+      mostrarCamposSegunTipo();
+    };
+  </script>
+</head>
+<body>
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+  <h2>➕ Registrar Nuevo Paciente</h2>
+
+  <form th:action="@{/pacientes/nuevo}" method="post">
+    <div class="form-group">
+      <label for="dni">DNI:</label>
+      <input type="text" id="dni" name="dni" 
+             pattern="[0-9]{8}[A-Za-z]" 
+             placeholder="12345678A" 
+             required />
+      <small>Formato: 8 números seguidos de una letra</small>
+    </div>
+
+    <div class="form-group">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required />
+    </div>
+
+    <div class="form-group">
+      <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+      <input type="date" id="fechaNacimiento" name="fechaNacimiento" required />
+      <small>Formato: yyyy-mm-dd</small>
+    </div>
+
+    <div class="form-group">
+      <label>Motivo de la Visita:</label>
+      <div style="display: flex; gap: 20px; margin-top: 8px;">
+        <label style="display: flex; align-items: center; gap: 5px;">
+          <input type="radio" name="motivoVisita" value="consulta" required />
+          Consulta
+        </label>
+        <label style="display: flex; align-items: center; gap: 5px;">
+          <input type="radio" name="motivoVisita" value="recetas" required />
+          Recetas
+        </label>
+        <label style="display: flex; align-items: center; gap: 5px;">
+          <input type="radio" name="motivoVisita" value="revision" required />
+          Revisión
+        </label>
+      </div>
+    </div>
+
+    <!-- Campos específicos para CONSULTA -->
+    <div id="camposConsulta" style="display: none;">
+      <div class="form-group">
+        <label for="motivoConsulta">Motivo de la Consulta:</label>
+        <textarea id="motivoConsulta" name="motivoConsulta" 
+                  rows="4" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"></textarea>
+        <small>Tarifa fija: 100€</small>
+      </div>
+    </div>
+
+    <!-- Campos específicos para RECETAS -->
+    <div id="camposRecetas" style="display: none;">
+      <div class="form-group">
+        <label for="medicamentos">Medicamentos:</label>
+        <input type="text" id="medicamentos" name="medicamentos" 
+               placeholder="Paracetamol, Ibuprofeno, Amoxicilina" />
+        <small>Separar con comas. Tarifa: 5€ por medicamento</small>
+      </div>
+    </div>
+
+    <!-- Campos específicos para REVISIÓN -->
+    <div id="camposRevision" style="display: none;">
+      <div class="form-group">
+        <label for="fechaVisitaAnterior">Fecha Visita Anterior:</label>
+        <input type="date" id="fechaVisitaAnterior" name="fechaVisitaAnterior" />
+      </div>
+      
+      <div class="form-group">
+        <label style="display: flex; align-items: center; gap: 8px;">
+          <input type="checkbox" id="esJubilado" name="esJubilado" value="true" />
+          ¿Es jubilado/a?
+        </label>
+        <small>Tarifa: 30€ si es jubilado, 50€ si no lo es</small>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn">📤 Enviar</button>
+      <a th:href="@{/pacientes/home}" class="btn btn--outline">❌ Cancelar</a>
+    </div>
+  </form>
+</main>
+</body>
+</html>

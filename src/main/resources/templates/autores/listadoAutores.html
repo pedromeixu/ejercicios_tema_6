@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Autores</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+    <h2>Listado de autores</h2>
+
+    <a class="btn" th:href="@{/autores/nuevo}">➕ Nuevo autor</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Límite (€)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="autor : ${autores}">
+                <td th:text="${autor.id}"></td>
+                <td th:text="${autor.nombre}"></td>
+                <td th:text="${autor.email}"></td>
+                <td th:text="${autor.limiteCosteTotalCursos}"></td>
+                <td>
+                    <a class="btn" th:href="@{'/autores/editar/' + ${autor.id}}">Editar</a>
+                    <a class="btn rojo" th:href="@{'/autores/eliminar/' + ${autor.id}}">Borrar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a class="btn btn--outline" th:href="@{/cursos-online/home}">↩️ Volver</a>
+</main>
+
+</body>
+</html>

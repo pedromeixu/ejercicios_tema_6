@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Resultado - Atrapa un Millón</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <link rel="stylesheet" th:href="@{/css/juego-millon.css}" />
+</head>
+<body>
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+  <div class="centered-container">
+    <h2>🎮 ¡Juego Terminado!</h2>
+    
+    <div class="millon-resultado-box">
+      <div class="millon-resultado-label">Tu dinero final</div>
+      <div class="millon-resultado-cantidad">
+        <span th:text="${#numbers.formatDecimal(dineroFinal, 1, 'COMMA', 0, 'POINT')}"></span> €
+      </div>
+      <div class="millon-porcentaje">
+        (<span th:text="${#numbers.formatDecimal((dineroFinal / 1000000.0) * 100, 1, 1)}"></span>% del millón inicial)
+      </div>
+    </div>
+    
+    <p style="font-size: 1.3rem; font-weight: 600; margin: 2rem 0;" th:text="${mensaje}"></p>
+    
+    <div class="millon-estadisticas">
+      <div class="millon-stat-box">
+        <div class="millon-stat-label">Dinero Inicial</div>
+        <div class="millon-stat-valor">1.000.000 €</div>
+      </div>
+      <div class="millon-stat-box">
+        <div class="millon-stat-label">Dinero Perdido</div>
+        <div class="millon-stat-valor" th:text="${#numbers.formatDecimal(1000000.0 - dineroFinal, 1, 'COMMA', 0, 'POINT')} + ' €'"></div>
+      </div>
+    </div>
+    
+    <div class="millon-botones">
+      <a class="btn" th:href="@{/juego-millon/reiniciar}">🔄 Jugar de Nuevo</a>
+      <a class="btn btn--secondary" th:href="@{/test/inicio}">🎯 Probar Test Normal</a>
+      <a class="btn btn--outline" th:href="@{/cursos-online/home}">🏠 Volver al Inicio</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

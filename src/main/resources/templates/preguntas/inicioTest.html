@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Test de Conocimientos</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+  <div class="centered-container">
+    <h2>🎯 Test de Conocimientos</h2>
+    <p>Pon a prueba tus conocimientos con este test de 6 preguntas.</p>
+    <p>Cada pregunta tiene 4 opciones, pero solo una es correcta.</p>
+    <p>¡Buena suerte! 🚀</p>
+    <a class="btn" th:href="@{/test/empezar}">Comenzar Test</a>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pregunta - Atrapa un Millón</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <link rel="stylesheet" th:href="@{/css/juego-millon.css}" />
+  <script>
+    function calcularTotal() {
+      const apuesta1 = parseFloat(document.getElementById('apuesta1').value) || 0;
+      const apuesta2 = parseFloat(document.getElementById('apuesta2').value) || 0;
+      const apuesta3 = parseFloat(document.getElementById('apuesta3').value) || 0;
+      const apuesta4 = parseFloat(document.getElementById('apuesta4').value) || 0;
+      const total = apuesta1 + apuesta2 + apuesta3 + apuesta4;
+      document.getElementById('totalApuesta').textContent = total.toLocaleString('es-ES') + ' €';
+    }
+    
+    function distribuirEquitativo() {
+      const dinero = parseFloat(document.getElementById('dineroDisponible').value);
+      const multiplo = 25000;
+      const partes = Math.floor(dinero / 4 / multiplo) * multiplo;
+      
+      document.getElementById('apuesta1').value = partes;
+      document.getElementById('apuesta2').value = partes;
+      document.getElementById('apuesta3').value = partes;
+      document.getElementById('apuesta4').value = dinero - (partes * 3);
+      calcularTotal();
+    }
+    
+    function validarMultiplo(input) {
+      const multiplo = 25000;
+      let valor = parseFloat(input.value) || 0;
+      const redondeado = Math.round(valor / multiplo) * multiplo;
+      if (valor !== redondeado) {
+        input.value = redondeado;
+      }
+      calcularTotal();
+    }
+  </script>
+</head>
+<body>
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+  <div th:if="${error}" class="millon-error" th:text="${error}"></div>
+  
+  <div class="millon-header">
+    <div class="millon-pregunta-num">
+      Pregunta <span th:text="${numeroPregunta}"></span> de <span th:text="${totalPreguntas}"></span>
+    </div>
+    <div class="millon-dinero">
+      💰 <span th:text="${#numbers.formatDecimal(dineroDisponible, 1, 'COMMA', 0, 'POINT')}"></span> €
+    </div>
+  </div>
+  
+  <div class="millon-pregunta-texto" th:text="${pregunta.textoPregunta}"></div>
+  
+  <div class="millon-instruccion">
+    ⚠️ Debes apostar TODO tu dinero en múltiplos de 25.000 €
+  </div>
+    
+  <form th:action="@{/juego-millon/apostar}" method="post">
+    <input type="hidden" id="dineroDisponible" th:value="${dineroDisponible}" />
+    
+    <div class="millon-opciones">
+      <div class="millon-opcion">
+        <div class="millon-opcion-num">1</div>
+        <div class="millon-opcion-texto" th:text="${pregunta.respuesta1}"></div>
+        <input type="number" id="apuesta1" name="apuesta1" value="0" step="25000" min="0" class="millon-input" onblur="validarMultiplo(this)" required />
+      </div>
+      
+      <div class="millon-opcion">
+        <div class="millon-opcion-num">2</div>
+        <div class="millon-opcion-texto" th:text="${pregunta.respuesta2}"></div>
+        <input type="number" id="apuesta2" name="apuesta2" value="0" step="25000" min="0" class="millon-input" onblur="validarMultiplo(this)" required />
+      </div>
+      
+      <div class="millon-opcion">
+        <div class="millon-opcion-num">3</div>
+        <div class="millon-opcion-texto" th:text="${pregunta.respuesta3}"></div>
+        <input type="number" id="apuesta3" name="apuesta3" value="0" step="25000" min="0" class="millon-input" onblur="validarMultiplo(this)" required />
+      </div>
+      
+      <div class="millon-opcion">
+        <div class="millon-opcion-num">4</div>
+        <div class="millon-opcion-texto" th:text="${pregunta.respuesta4}"></div>
+        <input type="number" id="apuesta4" name="apuesta4" value="0" step="25000" min="0" class="millon-input" onblur="validarMultiplo(this)" required />
+      </div>
+    </div>
+    
+    <div class="millon-total">
+      Total apostado: <span id="totalApuesta" class="millon-total-valor">0 €</span>
+    </div>
+    
+    <div class="millon-botones">
+      <button type="button" class="btn btn--outline" onclick="distribuirEquitativo()">Distribuir equitativamente</button>
+      <button type="submit" class="btn">Confirmar Apuestas</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>

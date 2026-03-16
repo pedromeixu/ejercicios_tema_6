@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Promoción</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+
+    <h2>Nueva promoción</h2>
+
+    <form th:action="@{/promociones/nuevo}" th:object="${promocion}" method="post">
+
+        <!-- Curso oculto -->
+        <input type="hidden" th:field="*{curso.id}">
+
+        <div class="form-group">
+            <label for="influencer">Influencer</label>
+            <select id="influencer" th:field="*{influencer}">
+                <option value="">Seleccione un influencer</option>
+                <option th:each="i : ${influencers}"
+                        th:value="${i.id}"
+                        th:text="${i.usernameInstagram}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="remuneracion">Remuneración (€)</label>
+            <input id="remuneracion" type="number" step="0.01" th:field="*{remuneracion}" required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Guardar</button>
+            <a class="btn btn--outline rojo" th:href="@{'/promociones/curso/' + ${promocion.curso.id}}">↩️</a>
+        </div>
+
+    </form>
+
+</main>
+
+</body>
+</html>

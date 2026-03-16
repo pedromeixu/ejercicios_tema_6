@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestión de Pacientes</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+  <h2>Listado de Pacientes</h2>
+
+  <div class="controles">
+    <a th:href="@{/pacientes/nuevo}" class="btn">➕ Nuevo Paciente</a>
+    <a th:href="@{/pacientes/atender-siguiente}" class="btn">🏥 Atender Siguiente</a>
+  </div>
+
+  <div th:if="${pacientes.isEmpty()}" class="alert">
+    <p>No hay pacientes registrados. ¡Añade el primero!</p>
+  </div>
+
+  <table th:if="${!pacientes.isEmpty()}">
+    <thead>
+      <tr>
+        <th>DNI</th>
+        <th>Nombre</th>
+        <th>Fecha Nacimiento</th>
+        <th>Tipo Visita</th>
+        <th>Detalles</th>
+        <th>Factura</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="paciente : ${pacientes}">
+        <td th:text="${paciente.dni}"></td>
+        <td th:text="${paciente.nombre}"></td>
+        <td th:text="${paciente.fechaNacimiento}"></td>
+        <td th:text="${paciente.motivoVisita}"></td>
+        <td>
+          <!-- Mostrar detalles según el tipo de paciente -->
+          <div th:if="${#strings.contains(paciente.getClass().getName(), 'PacienteConsulta')}">
+            <span th:text="${paciente.motivoConsulta}"
+                  style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block;"></span>
+          </div>
+          
+          <div th:if="${#strings.contains(paciente.getClass().getName(), 'PacienteReceta')}">
+            <span th:text="'Medicamentos: ' + ${paciente.medicamentos}"></span>
+          </div>
+          
+          <div th:if="${#strings.contains(paciente.getClass().getName(), 'PacienteRevision')}">
+            <span th:text="'Visita anterior: ' + ${paciente.fechaVisitaAnterior != null ? paciente.fechaVisitaAnterior : 'N/A'}"></span>
+            <br/>
+            <span th:text="${paciente.esJubilado ? '✓ Jubilado' : '✗ No jubilado'}"></span>
+          </div>
+        </td>
+        <td>
+          <strong th:text="${#numbers.formatDecimal(paciente.calcularFactura(), 1, 2) + '€'}" 
+                  style="color: #27ae60; font-size: 1.1em;"></strong>
+        </td>
+        <td>
+          <a th:href="@{/pacientes/eliminar/{id}(id=${paciente.id})}" class="btn btn--danger" 
+             onclick="return confirm('¿Estás seguro de eliminar este paciente?');">🗑️ Eliminar</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

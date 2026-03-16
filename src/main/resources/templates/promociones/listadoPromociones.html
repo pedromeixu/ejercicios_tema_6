@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Promociones</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+
+    <h2 th:text="'Promociones del curso: ' + ${curso.nombre}"></h2>
+
+    <a class="btn" th:href="@{'/promociones/nuevo/' + ${curso.id}}">➕ Nueva promoción</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Influencer</th>
+                <th>Remuneración (€)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="p : ${promociones}">
+                <td th:text="${p.influencer.usernameInstagram}"></td>
+                <td th:text="${p.remuneracion}"></td>
+                <td>
+                    <a class="btn rojo" th:href="@{'/promociones/eliminar/' + ${p.id}}">Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a class="btn btn--outline" th:href="@{/cursos-online/home}">↩️ Volver</a>
+
+</main>
+
+</body>
+</html>

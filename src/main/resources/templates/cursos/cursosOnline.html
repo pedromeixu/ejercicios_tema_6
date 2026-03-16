@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cursos Online</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+  <h2>Listado de cursos</h2>
+
+  <div class="controles">
+    <form class="search-form" th:action="@{/cursos-online/buscar}" method="get">
+      <div class="search-group">
+        <div class="form-group-inline">
+          <label for="nombre">Buscar por nombre:</label>
+          <input type="text" id="nombre" name="nombre" th:value="${nombreBusqueda}" placeholder="Escribe el nombre del curso..." />
+        </div>
+        
+        <div class="form-group-inline">
+          <label for="tematica">Filtrar por temática:</label>
+          <select id="tematica" name="tematica">
+            <option value="">Todas las temáticas</option>
+            <option th:each="t : ${T(com.example.platilla.Model.curso.Tematica).values()}" 
+                    th:value="${t}" 
+                    th:text="${t.displayName}"
+                    th:selected="${tematicaFiltro != null && tematicaFiltro == t}"></option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="search-actions">
+        <button type="submit" class="btn">Buscar</button>
+        <button type="button" class="btn btn--outline" onclick="window.location.href='/cursos-online/home'">Restablecer</button>
+      </div>
+    </form>
+  </div>
+  
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Temática</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="curso : ${cursos}">
+        <td th:text="${curso.id}"></td>
+        <td th:text="${curso.nombre}"></td>
+        <td th:text="${curso.tematica.displayName}"></td>
+        <td th:text="${curso.precio} + '€'"></td>
+        <td>
+          <a class="btn btn--secondary azul" th:href="@{/cursos-online/editar/{id}(id=${curso.id})}">✏️</a>
+          <a class="btn btn--outline rojo" th:href="@{/cursos-online/eliminar/{id}(id=${curso.id})}">🗑️</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <a class="btn verde" th:href="@{/cursos-online/nuevo-curso}">Nuevo curso ➕</a>
+</main>
+</body>
+</html>

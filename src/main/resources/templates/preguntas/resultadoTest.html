@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Resultado del Test</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+  <div class="centered-container">
+    <h2>🎉 ¡Test Completado!</h2>
+    
+    <div style="background: #4a90e2; color: white; padding: 2rem; border-radius: 8px; margin: 2rem 0;">
+      <div>Tu puntuación</div>
+      <div style="font-size: 3rem; font-weight: 700; margin: 1rem 0;">
+        <span th:text="${puntuacion}"></span> / <span th:text="${totalPreguntas}"></span>
+      </div>
+    </div>
+    
+    <p>
+      Has acertado <strong th:text="${puntuacion}"></strong> de <strong th:text="${totalPreguntas}"></strong> preguntas
+    </p>
+    
+    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+      <a class="btn" th:href="@{/test/reiniciar}">Repetir Test</a>
+      <a class="btn btn--outline" th:href="@{/cursos-online/home}">Volver al Inicio</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,176 @@
+/* Estilos para Atrapa un Millón */
+
+.millon-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #ddd;
+}
+
+.millon-pregunta-num {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #666;
+}
+
+.millon-dinero {
+  background: #4a90e2;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.millon-pregunta-texto {
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-align: center;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.millon-instruccion {
+  text-align: center;
+  color: #e53e3e;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #fff5f5;
+  border-radius: 8px;
+  border-left: 4px solid #e53e3e;
+}
+
+.millon-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.millon-opcion {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+}
+
+.millon-opcion-num {
+  min-width: 35px;
+  height: 35px;
+  background: #4a90e2;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.millon-opcion-texto {
+  flex: 1;
+  font-weight: 500;
+}
+
+.millon-input {
+  width: 150px;
+  padding: 0.5rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.millon-input:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.millon-total {
+  text-align: center;
+  margin: 1.5rem 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.millon-total-valor {
+  color: #4a90e2;
+  font-size: 1.3rem;
+}
+
+.millon-botones {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.millon-error {
+  background: #fed7d7;
+  color: #c53030;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.millon-resultado-box {
+  background: #4a90e2;
+  color: white;
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.millon-resultado-label {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.millon-resultado-cantidad {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin: 1rem 0;
+}
+
+.millon-porcentaje {
+  font-size: 1.3rem;
+  opacity: 0.9;
+}
+
+.millon-estadisticas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.millon-stat-box {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+  text-align: center;
+}
+
+.millon-stat-label {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.millon-stat-valor {
+  font-size: 1.5rem;
+  color: #4a90e2;
+  font-weight: 700;
+}

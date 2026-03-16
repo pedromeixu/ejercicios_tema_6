@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Atrapa un Millón</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+  <link rel="stylesheet" th:href="@{/css/juego-millon.css}" />
+</head>
+<body>
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+  <div class="centered-container">
+    <h2>💰 Atrapa un Millón 💰</h2>
+    <div style="font-size: 2rem; font-weight: 700; margin: 2rem 0;">1.000.000 €</div>
+    
+    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; text-align: left;">
+      <h3>📋 Reglas del Juego:</h3>
+      <ul style="list-style: none; padding-left: 0;">
+        <li style="margin-bottom: 0.8rem;">💰 Comienzas con 1 millón de euros</li>
+        <li style="margin-bottom: 0.8rem;">💰 Responderás 7 preguntas consecutivas</li>
+        <li style="margin-bottom: 0.8rem;">💰 En cada pregunta DEBES apostar TODO tu dinero</li>
+        <li style="margin-bottom: 0.8rem;">💰 Solo puedes apostar múltiplos de 25.000 €</li>
+        <li style="margin-bottom: 0.8rem;">💰 Reparte el dinero entre las 4 opciones como quieras</li>
+        <li style="margin-bottom: 0.8rem;">💰 Solo conservarás el dinero apostado a la respuesta correcta</li>
+        <li style="margin-bottom: 0.8rem;">💰 Objetivo: Llegar al final con el máximo dinero posible</li>
+      </ul>
+    </div>
+    
+    <p>¿Estás listo para el desafío? 🎲</p>
+    <a class="btn" th:href="@{/juego-millon/empezar}">¡Comenzar Juego!</a>
+  </div>
+</main>
+</body>
+</html>

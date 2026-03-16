@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Influencers</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:insert="~{fragments/navBar :: navBar}"></div>
+
+<main>
+    <h2>Listado de influencers</h2>
+
+    <a class="btn" th:href="@{/influencers/nuevo}">➕ Nuevo influencer</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Instagram</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="i : ${influencers}">
+                <td th:text="${i.id}"></td>
+                <td th:text="${i.usernameInstagram}"></td>
+                <td>
+                    <a class="btn rojo" th:href="@{'/influencers/eliminar/' + ${i.id}}">Borrar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a class="btn btn--outline" th:href="@{/cursos-online/home}">↩️ Volver</a>
+</main>
+
+</body>
+</html>

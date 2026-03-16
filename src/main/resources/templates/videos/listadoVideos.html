@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vídeos del curso</title>
+  </head>
+  <body>
+    <h2 th:text="'Vídeos del curso: ' + ${curso.nombre}"></h2>
+    <a th:href="@{'/videos/nuevo/' + ${curso.id}}">➕ Nuevo vídeo</a>
+    <table>
+      <tr>
+        <th>Descripción</th>
+        <th>Duración</th>
+        <th>Miniatura</th>
+        <th>Acciones</th>
+      </tr>
+      <tr th:each="v : ${videos}">
+        <td th:text="${v.descripcion}"></td>
+        <td th:text="${v.duracionSegundos} + ' s'"></td>
+        <td>
+          <a
+            th:href="'https://www.youtube.com/watch?v=' + ${v.idYoutube}"
+            target="_blank"
+          >
+            <img
+              th:src="'https://img.youtube.com/vi/' + ${v.idYoutube} + '/hqdefault.jpg'"
+              width="120"
+            />
+          </a>
+        </td>
+        <td><a th:href="@{'/videos/eliminar/' + ${v.id}}">Eliminar</a></td>
+      </tr>
+    </table>
+    <a th:href="@{'/cursos-online/home'}">↩️ Volver</a>
+  </body>
+</html>
